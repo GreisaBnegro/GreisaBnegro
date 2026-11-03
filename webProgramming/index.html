@@ -5,20 +5,32 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <title>Findly Dashboard</title>
+  <title>Scooby Dashboard</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
+    <div id="topborder"></div>
+
+    <!-- SVG filter definition -->
+    <svg xmlns="//www.w3.org/2000/svg" version="1.1" class="svg-filters" style="display:none;">
+  <defs>
+    <filter id="marker-shape">
+      <feTurbulence type="fractalNoise" baseFrequency="0 0.15" numOctaves="1" result="warp" />
+      <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="30" in="SourceGraphic" in2="warp" />
+    </filter>
+  </defs>
+</svg>
+
   <header class="navbar">
     <div>
-      <h1>⌖ Findly</h1>
-      <p>Find shops, items and places</p>
+      <h1><span class="realistic-marker-highlight">⌖ !Scooby!</span></h1>
+      <p><span class="realistic-marker-highlight">Find shops, items and places</span></p>
     </div>
 
     <div class="nav-right">
-      <h1 id="greeting">Hi there!</h1>
+      <h1 id="greeting"> <span class="realistic-marker-highlight">Hi there!</span></h1>
       
     </div>
   </header>
@@ -124,7 +136,9 @@
   </main>
 
   <footer>
-    Findly · Your personal dashboard
+      <span class="realistic-marker-highlight">
+          Scooby · Your personal dashboard
+      </span>
   </footer>
 
 </body>

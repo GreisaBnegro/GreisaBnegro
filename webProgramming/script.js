@@ -3,8 +3,9 @@
 
 // USER GREETING
 const user = "visitor"; // Change this to your username
-document.getElementById("greeting").textContent =
-  `Hi there, ${user}!`;
+document.getElementById("greeting").innerHTML =
+  document.getElementById("greeting").innerHTML =
+  `<span class="realistic-marker-highlight">Hi there, ${user}!</span>`;
 
 // CLOCK AND DATE
 function updateClock() {
@@ -28,6 +29,39 @@ setInterval(updateClock, 1000);
 // CALENDAR
 let monthOffset = 0;
 const weekNames = ["M", "T", "W", "T", "F", "S", "S"];
+
+
+function getMoonPhase(date) {
+  // Reference new moon: January 6, 2000, at 18:14 UTC
+  const reference = Date.UTC(2000, 0, 6, 18, 14);
+  const lunarCycle = 29.530588853;
+
+  // Use midday UTC to avoid most timezone boundary issues
+  const timestamp = Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+    12
+  );
+
+  const days = (timestamp - reference) / 86400000;
+  const age = ((days % lunarCycle) + lunarCycle) % lunarCycle;
+
+  const phases = [
+    { emoji: "🌑", name: "New Moon" },
+    { emoji: "🌒", name: "Waxing Crescent" },
+    { emoji: "🌓", name: "First Quarter" },
+    { emoji: "🌔", name: "Waxing Gibbous" },
+    { emoji: "🌕", name: "Full Moon" },
+    { emoji: "🌖", name: "Waning Gibbous" },
+    { emoji: "🌗", name: "Last Quarter" },
+    { emoji: "🌘", name: "Waning Crescent" }
+  ];
+
+  const index = Math.floor(age / lunarCycle * 8 + 0.5) % 8;
+
+  return phases[index];
+}
 
 function createMonth(date) {
   const month = document.createElement("div");
@@ -64,21 +98,44 @@ function createMonth(date) {
 
   const today = new Date();
 
-  for (let day = 1; day <= totalDays; day++) {
-    const cell = document.createElement("div");
-    cell.className = "day";
-    cell.textContent = day;
 
-    if (
-      day === today.getDate() &&
-      monthNumber === today.getMonth() &&
-      year === today.getFullYear()
-    ) {
-      cell.classList.add("current-day");
-    }
+for (let day = 1; day <= totalDays; day++) {
+  const cell = document.createElement("div");
+  cell.className = "day";
 
-    days.appendChild(cell);
+  // Create the day number
+  const number = document.createElement("span");
+  number.className = "day-number";
+  number.textContent = day;
+
+  // Calculate the moon phase for this date
+  const dayDate = new Date(year, monthNumber, day);
+  const moon = getMoonPhase(dayDate);
+
+  // Create the moon icon
+  const moonIcon = document.createElement("span");
+  moonIcon.className = "moon-phase";
+  moonIcon.textContent = moon.emoji;
+  moonIcon.title = moon.name;
+  moonIcon.setAttribute(
+    "aria-label",
+    moon.name
+  );
+
+  // Add the number and moon to the calendar cell
+  cell.append(number, moonIcon);
+
+  // Highlight today
+  if (
+    day === today.getDate() &&
+    monthNumber === today.getMonth() &&
+    year === today.getFullYear()
+  ) {
+    cell.classList.add("current-day");
   }
+
+  days.appendChild(cell);
+}
 
   month.appendChild(days);
   return month;

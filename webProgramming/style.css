@@ -5,7 +5,7 @@
   --background: #D7D2E2;
   --white: #ffffff;
   --text: #000000;
-  --muted: silver;
+  --muted: rgb(148, 148, 148);
   --border: rgb(111, 255, 111);
   --danger: #800020;
 }
@@ -14,11 +14,101 @@
   box-sizing: border-box;
 }
 
-body {
+#topborder {
+    background-image: url(/patternLace.png);
+    background-repeat: repeat-x;
+    height: 57px;
+    top: -11px;
+    position: relative;
+    filter: drop-shadow(0px 1px 1px pink) drop-shadow(0px 0px 1px rgba(211, 211, 211, 0.644));
+}
+
+/* body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: var(--background);
   color: var(--text);
+} */
+
+/* body {
+    cheetah BG
+    margin: 0;
+    min-height: 100vh;
+    background-color: #e9dcc7;
+
+    Repeating bubbly leopard print
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='75' viewBox='0 0 105 100'%3E%3Crect width='105' height='100' fill='%23e9dcc7'/%3E%3Cg fill='%23b28a4d'%3E%3Cpath d='M13 14 Q24 6 35 15 Q43 26 33 36 Q20 42 11 32 Q5 22 13 14Z'/%3E%3Cpath d='M66 42 Q78 32 91 42 Q100 53 89 65 Q77 72 65 61 Q58 51 66 42Z'/%3E%3Cpath d='M15 72 Q27 62 39 74 Q45 86 33 94 Q19 99 10 87 Q7 79 15 72Z'/%3E%3Cpath d='M72 3 Q82 0 87 10 Q90 20 78 23 Q67 21 72 3Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2332231c' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M12 17 Q18 7 29 10 M37 16 Q45 25 36 34 M28 39 Q16 42 10 31 M65 47 Q69 37 80 36 M89 39 Q102 48 94 59 M85 68 Q70 73 63 60 M12 76 Q20 66 31 68 M39 75 Q47 85 36 93 M26 97 Q13 95 9 85 M71 7 Q79 -2 86 9 M85 19 Q76 27 70 18'/%3E%3C/g%3E%3Cg fill='%2332231c'%3E%3Ccircle cx='52' cy='22' r='7'/%3E%3Ccircle cx='54' cy='88' r='8'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 78px 75px;
+    background-repeat: repeat;
+} */
+
+body {
+    /* Burbery Bg */
+      min-height: 100vh;
+      background-color: #fff9e8;
+
+      background-image:
+        /* 1. Fine diagonal woven texture */
+        repeating-linear-gradient(
+          45deg,
+          transparent 0 2px,
+          rgba(133, 91, 63, 0.28) 2px 3px,
+          transparent 3px 5px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0 2px,
+          rgba(190, 112, 140, 0.24) 2px 3px,
+          transparent 3px 5px
+        ),
+
+        /* 2. Thin red grid lines */
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 49px,
+          #800020bb 49px 53px,
+          transparent 53px 80px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 49px,
+          #800020bb 49px 53px,
+          transparent 53px 80px
+        ),
+
+        /* 3. Broad vertical brown bands */
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 100px,
+          rgba(119, 83, 54, 0.58) 100px 140px,
+          transparent 140px 160px
+        ),
+
+        /* 4. Broad horizontal brown bands */
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 100px,
+          rgba(119, 83, 54, 0.58) 100px 140px,
+          transparent 140px 160px
+        ),
+
+        /* 5. Large pink squares */
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 20px, 
+          #c6a78482 20px 80px,
+          transparent 80px 160px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 20px,
+          #c6a78482 20px 80px,
+          transparent 80px 160px
+        );
+
+      background-size: 160px 160px;
+      background-repeat: repeat;
 }
 
 /* NAVBAR */
@@ -42,7 +132,7 @@ body {
 .card > p,
 .section-header p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.8px;
   margin: 6px 0 16px;
 }
 
@@ -62,6 +152,23 @@ body {
 
 #todayDate {
   color: var(--muted);
+}
+
+.realistic-marker-highlight{
+  position:relative;
+}
+
+.realistic-marker-highlight:before{
+  content:"";
+  background-color:lime;
+  width:100%;
+  height:1em;
+  position:absolute;
+  z-index:-1;
+  filter:url(#marker-shape);
+  left:-0.25em;
+  top:0.1em;
+  padding:0 0.25em;
 }
 
 /* MAIN LAYOUT */
@@ -195,7 +302,7 @@ button.primary {
 
 button.primary:hover {
   background-color: rgb(128, 128, 128); 
-  --metal: silver;
+  --metal: normal;
   
 }
 
@@ -249,6 +356,40 @@ button.primary:hover {
   color: white;
   font-weight: bold;
 }
+
+
+/* Calendar day number */
+.day-number {
+  display: block;
+  font-weight: 600;
+}
+
+/* Moon phase below the day number */
+.moon-phase {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-top: 4px;
+  cursor: help;
+}
+
+/* Keep calendar cells neat */
+.calendar-grid .days .day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 2px 2px;
+  box-sizing: border-box;
+}
+
+/* Weekday labels don't need moon icons */
+.calendar-grid .days .weekday {
+  min-height: auto;
+  padding: 2px 2px;
+}
+
 
 /* NAVIGATION */
 
