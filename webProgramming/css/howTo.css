@@ -1,0 +1,656 @@
+
+/* =====================================
+   CITY QUEST - COLOUR VARIABLES
+===================================== */
+
+:root {
+    --bluev: blueviolet;
+    --lime: lime;
+    --background: #d7d2e2;
+    --white: #ffffff;
+    --text: #000000;
+    --muted: rgb(110, 110, 120);
+    --border: rgba(111, 255, 111, 0.65);
+    --danger: #800020;
+}
+
+
+/* =====================================
+   GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 25% 15%,
+            white 0%, transparent 25%
+        ),
+
+        radial-gradient(
+            ellipse at 80% 75%,
+            rgba(200,162,232,.55) 0%,
+            transparent 30%
+        ),
+
+        radial-gradient(
+            ellipse at 20% 85%,
+            rgba(57,255,20,.45) 0%,
+            transparent 35%
+        ),
+
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #9da9b9 18%,
+            #f9faff 30%,
+            rgba(200,162,232,.55) 42%,
+            #a9b6c8 50%,
+            rgba(57,255,20,.45) 60%,
+            #dce4ef 70%,
+            rgba(138,43,226,.45) 80%,
+            #8794a9 90%,
+            #ffffff 100%
+        );
+
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+
+/* =====================================
+   HEADER / GAME TITLE
+===================================== */
+
+.game-header {
+    background: rgba(255,255,255,0.65);
+    color: var(--text);
+
+    border-bottom: 2px solid var(--border);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    text-align: center;
+    padding: 30px 8%;
+}
+
+.game-header h1 {
+    color: var(--bluev);
+    font-size: 40px;
+    letter-spacing: 3px;
+}
+
+.game-header > p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px;
+    color: var(--bluev);
+    font-weight: bold;
+}
+
+
+/* =====================================
+   XP PROGRESS BAR
+===================================== */
+
+.progress-background {
+    background: rgba(138,43,226,0.15);
+
+    max-width: 500px;
+    height: 15px;
+
+    margin: 10px auto;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+}
+
+#progressBar {
+    background: linear-gradient(
+        90deg,
+        var(--bluev),
+        var(--lime)
+    );
+
+    height: 100%;
+    width: 0%;
+
+    transition: width 0.4s ease;
+    border-radius: 20px;
+}
+
+#progressText {
+    color: var(--bluev);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   LOCATION SETTINGS
+===================================== */
+
+.location-section {
+    background: rgba(255,255,255,0.82);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    max-width: 700px;
+    margin: 35px auto;
+
+    padding: 30px;
+
+    text-align: center;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.location-section h2 {
+    color: var(--bluev);
+    margin-bottom: 12px;
+}
+
+.location-section p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.location-section label {
+    display: block;
+    text-align: left;
+    max-width: 500px;
+    margin: 15px auto 8px;
+
+    color: var(--bluev);
+    font-weight: bold;
+}
+
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+input {
+    width: 90%;
+    max-width: 500px;
+
+    padding: 15px;
+
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    background: rgba(255,255,255,0.9);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid var(--bluev);
+    border-color: var(--bluev);
+}
+
+.location-section input {
+    display: block;
+    width: 100%;
+    margin: 10px auto;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    padding: 40px 8%;
+    color: var(--text);
+}
+
+h2 {
+    margin-bottom: 10px;
+    color: var(--bluev);
+}
+
+h3, h4 {
+    color: var(--bluev);
+}
+
+.welcome-section {
+    background: rgba(255,255,255,0.82);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 40px;
+
+    text-align: center;
+    margin-bottom: 40px;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.welcome-section h2 {
+    font-size: 30px;
+    color: var(--bluev);
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    color: #555;
+    margin: 10px 0;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   MISSION SELECTION
+===================================== */
+
+.missions {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.missions > h2 {
+    font-size: 28px;
+}
+
+.missions > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   MISSION GRID
+===================================== */
+
+.mission-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 22px;
+}
+
+.mission-card {
+    background: rgba(255,255,255,0.85);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--bluev);
+
+    box-shadow: 0 9px 24px rgba(138,43,226,0.16);
+}
+
+.mission-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.mission-card h3 {
+    color: var(--bluev);
+    margin-bottom: 8px;
+}
+
+.mission-card h4 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.mission-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.mission-card span {
+    display: block;
+    margin-top: 15px;
+
+    color: #6633aa;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   ALL BUTTONS
+===================================== */
+
+button {
+    padding: 11px 20px;
+
+    border: 1px solid rgba(138,43,226,0.25);
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #d3e9d7,
+        #c5b3e3,
+        #aed8d5,
+        #e5fae9
+    );
+
+    color: var(--bluev);
+
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: all 0.25s ease;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+button:hover {
+    background: var(--lime);
+    color: var(--bluev);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(138,43,226,0.2);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.mission-card button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.location-section button {
+    margin-top: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+
+/* =====================================
+   MISSION TUTORIAL
+===================================== */
+
+.mission-area {
+    background: rgba(255,255,255,0.82);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 30px;
+    margin-bottom: 40px;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    min-height: 150px;
+}
+
+.mission-area h2 {
+    color: var(--bluev);
+    margin-bottom: 15px;
+}
+
+.mission-area > p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.mission-area h3 {
+    margin: 25px 0 15px;
+}
+
+
+/* =====================================
+   INDIVIDUAL TUTORIAL STEPS
+===================================== */
+
+.tutorial-step {
+    background: rgba(255,255,255,0.85);
+
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--bluev);
+
+    padding: 20px;
+    margin: 15px 0;
+
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+
+    transition: all 0.2s ease;
+}
+
+.tutorial-step:hover {
+    border-color: var(--bluev);
+    transform: translateX(3px);
+}
+
+.tutorial-step.completed {
+    background: rgba(57,255,20,0.12);
+    border-left-color: limegreen;
+}
+
+.tutorial-step label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.tutorial-step input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 5px;
+
+    accent-color: var(--bluev);
+    flex-shrink: 0;
+}
+
+.tutorial-step strong {
+    color: var(--bluev);
+}
+
+.tutorial-step a {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    background: var(--bluev);
+    color: white;
+
+    padding: 10px 13px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.tutorial-step a:hover {
+    background: var(--lime);
+    color: var(--bluev);
+}
+
+
+/* =====================================
+   MISSION REWARDS
+===================================== */
+
+.mission-reward {
+    background: rgba(200,162,232,0.2);
+
+    border: 1px solid var(--bluev);
+
+    padding: 20px;
+    border-radius: 14px;
+
+    margin-top: 25px;
+
+    color: var(--bluev);
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   ACHIEVEMENTS
+===================================== */
+
+.achievement {
+    background: rgba(255,255,255,0.82);
+
+    border: 2px solid var(--bluev);
+    border-radius: 20px;
+
+    padding: 35px;
+
+    margin-bottom: 40px;
+
+    text-align: center;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.achievement h2 {
+    color: var(--bluev);
+    margin-bottom: 15px;
+}
+
+#achievementStatus {
+    color: #6633aa;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+
+    background: rgba(255,255,255,0.75);
+
+    color: var(--bluev);
+
+    border-top: 2px solid var(--border);
+
+    padding: 35px;
+    margin-top: 40px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+footer h3 {
+    color: var(--bluev);
+}
+
+footer p {
+    color: #666;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 750px) {
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-header h1 {
+        font-size: 30px;
+    }
+
+    .player-info {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    main {
+        padding: 30px 18px;
+    }
+
+    .location-section {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .welcome-section {
+        padding: 25px 18px;
+    }
+
+    .mission-area {
+        padding: 20px;
+    }
+
+    .achievement {
+        padding: 25px 15px;
+    }
+
+}
+

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>!Scooby! Guestbook ♡</title>
+
+    <link rel="stylesheet" href="guestbook.css" />
+    <script src="guestbook.js" defer></script>
+  </head>
+
+  <body>
+    <!-- TOP DECORATION -->
+    <div class="top-border"></div>
+
+    <!-- HEADER -->
+    <header class="journal-header">
+      <h1>♡ !Scooby! ♡</h1>
+      <p>Find shops, items and places</p>
+    </header>
+
+    <!-- BOOKMARK NAVIGATION -->
+    <div class="bookmarks">
+      <div class="bkmrk">
+        <div class="bkmrkin">
+          <a href="index.html">Home</a>
+        </div>
+      </div>
+
+      <div class="bkmrk">
+        <div class="bkmrkin">
+          <a href="blog.html">blog</a>
+        </div>
+      </div>
+
+      <div class="bkmrk">
+        <div class="bkmrkin">
+          <a href="microblog.html">microblog</a>
+        </div>
+      </div>
+
+      <div class="bkmrk active">
+        <div class="bkmrkin">
+          <a href="guestbook.html">guestbook</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL -->
+    <main class="journal">
+      <!-- LEFT PAGE -->
+      <section class="page diary">
+        <div class="paper">
+          <div class="entry-title">⌖★ Welcome to my guestbook! ★⌖</div>
+
+          <div class="welcome-content">
+            <h2>♡ Hello there!</h2>
+
+            <p>Welcome to my little corner of the internet!</p>
+
+            <p>
+              Thank you for visiting !Scooby!. Feel free to leave a little
+              message before you go.
+            </p>
+
+            <img class="sticker" src="heart.png" alt="Decorative heart" />
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PAGE -->
+      <section class="page updates">
+        <div class="paper entries-paper">
+          <div class="entry-title">♡ Sign my guestbook</div>
+
+          <!-- ORIGINAL FORM -->
+          <form id="guestbookForm">
+            <label for="name">Your name:</label>
+
+            <input type="text" id="name" maxlength="40" required />
+
+            <label for="message">Your message:</label>
+
+            <textarea id="message" maxlength="1000" required></textarea>
+
+            <button type="submit">♡ Sign guestbook ♡</button>
+          </form>
+
+          <p id="status" role="status" aria-live="polite"></p>
+
+          <hr />
+
+          <h2>♡ Recent messages</h2>
+
+          <div id="entries">Loading...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>♡ Made with love · !Scooby! ♡</footer>
+  </body>
+</html>

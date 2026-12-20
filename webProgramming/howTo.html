@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scooby How To</title>
+
+    <!-- Connect the CSS design file -->
+    <link rel="stylesheet" href="css/howTo.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- HEADER: GAME TITLE AND PLAYER -->
+    <!-- ============================= -->
+
+    <header class="game-header">
+
+        <h1>SCOOBY HOW TO </h1>
+
+        <p>🎮 CITY QUEST 🎮</p>
+
+        <div class="player-info">
+            <span>⭐ Player Level 1</span>
+            <span id="xpDisplay">0 XP</span>
+        </div>
+
+        <!-- Player progress bar -->
+        <div class="progress-background">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="progressText">0% Completed</p>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- LOCATION SETTINGS -->
+    <!-- ============================= -->
+
+    <section class="location-section">
+
+        <h2>🌍 Choose Your Location</h2>
+
+        <p>
+            Select the city and country where you want
+            to learn how to live.
+        </p>
+
+        <label for="cityInput">Your city:</label>
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name"
+        >
+
+        <label for="countryInput">Your country:</label>
+
+        <input
+            type="text"
+            id="countryInput"
+            placeholder="Enter country name"
+        >
+
+        <button id="saveLocation">
+            Save Location
+        </button>
+
+        <p id="locationDisplay">
+            Location: Not selected
+        </p>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- MAIN GAME INTRODUCTION -->
+    <!-- ============================= -->
+
+    <main>
+
+        <section class="welcome-section">
+
+            <h2>Welcome, New Explorer! 🧭</h2>
+
+            <p>
+                Moving to a new city can be confusing.
+                But don't worry! This game will teach you
+                everything step by step.
+            </p>
+
+            <p>
+                Complete missions, follow instructions,
+                collect experience points and become
+                a City Explorer!
+            </p>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- MISSION SELECTION -->
+        <!-- ============================= -->
+
+        <section class="missions">
+
+            <h2>🎯 Choose Your Mission</h2>
+
+            <p>Select a mission to start your adventure.</p>
+
+            <div class="mission-grid">
+
+                <!-- MISSION 1 -->
+
+                <article class="mission-card">
+
+                    <div class="mission-icon">🚗</div>
+
+                    <h3>Mission 01</h3>
+
+                    <h4>Parking Permit</h4>
+
+                    <p>
+                        Learn how to apply for a parking
+                        permit in your city.
+                    </p>
+
+                    <span>Reward: 100 XP</span>
+
+                    <button onclick="openMission('parking')">
+                        Start Mission
+                    </button>
+
+                </article>
+
+
+                <!-- MISSION 2 -->
+
+                <article class="mission-card">
+
+                    <div class="mission-icon">🚌</div>
+
+                    <h3>Mission 02</h3>
+
+                    <h4>Public Transport</h4>
+
+                    <p>
+                        Learn how to find routes, understand
+                        tickets and travel around your city.
+                    </p>
+
+                    <span>Reward: 100 XP</span>
+
+                    <button onclick="openMission('transport')">
+                        Start Mission
+                    </button>
+
+                </article>
+
+
+                <!-- MISSION 3 -->
+
+                <article class="mission-card">
+
+                    <div class="mission-icon">🏠</div>
+
+                    <h3>Mission 03</h3>
+
+                    <h4>Find a Home</h4>
+
+                    <p>
+                        Discover how to search for available
+                        rental apartments and rooms.
+                    </p>
+
+                    <span>Reward: 100 XP</span>
+
+                    <button onclick="openMission('housing')">
+                        Start Mission
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- MISSION TUTORIAL WINDOW -->
+        <!-- JavaScript fills this section -->
+        <!-- ============================= -->
+
+        <section id="missionArea" class="mission-area">
+
+            <h2>📖 Your Tutorial</h2>
+
+            <p>
+                Select a mission above to see your
+                step-by-step instructions.
+            </p>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- FINAL ACHIEVEMENT -->
+        <!-- ============================= -->
+
+        <section class="achievement">
+
+            <h2>🏆 Your Final Achievement</h2>
+
+            <div id="achievementStatus">
+                Complete all three missions to unlock
+                the City Explorer achievement!
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
+    <footer>
+
+        <h3>🎮 SCOOBY HOW TO CITY QUEST</h3>
+
+        <p>
+            Helping people understand their new city,
+            one mission at a time.
+        </p>
+
+        <p>© 2026 Scooby</p>
+
+    </footer>
+
+
+    <!-- Connect the JavaScript file -->
+    <script src="js/howTo.js"></script>
+
+</body>
+</html>

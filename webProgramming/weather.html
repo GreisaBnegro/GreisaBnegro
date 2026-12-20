@@ -1,0 +1,78 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Weather Page</title>
+
+    <link rel="stylesheet" href="css/weather.css" />
+    <link rel="stylesheet" href="css/season.css" />
+
+    <script src="js/season.js" defer></script>
+  </head>
+
+  <body class="weather-page">
+
+    <!-- Navigation -->
+    <nav class="weather-nav">
+      <a href="index.html" class="home-button">
+        ← Home
+      </a>
+    </nav>
+
+    <main class="weather-main">
+
+      <!-- Main Weather Panel -->
+      <section id="weatherPage" class="weather-panel">
+
+        <h1>Today's Weather</h1>
+
+        <p class="weather-subtitle">
+          Find out what's happening outside.
+        </p>
+
+        <!-- CITY SEARCH -->
+        <div class="city-search">
+
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search for a city..."
+          />
+
+          <button id="searchCity">Search</button>
+
+        </div>
+
+        <!-- WEATHER DISPLAY -->
+        <div id="weather">
+
+          <div class="weather-loading">
+
+            <div class="loading-icon">☁️</div>
+
+            <h2>--°C</h2>
+
+            <p>Fetching the sunshine...</p>
+
+            <div class="loading-bar">
+              <div class="loading-progress"></div>
+            </div>
+
+            <small>Just a little moment!</small>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Main JavaScript -->
+    <script type="module" src="js/weather.js"></script>
+
+  </body>
+</html>

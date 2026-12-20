@@ -1,0 +1,367 @@
+@font-face {
+  font-family: "Love";
+  src: url("Lovely-Valentine.otf");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: url("purplBgS.png");
+  font-family: "MS UI Gothic", sans-serif;
+  font-size: 16px;
+  color: #7e4b38;
+}
+
+/* TOP LACE */
+
+.top-border {
+  height: 57px;
+  background: url("/webProgramming/patternLace.png") repeat-x;
+}
+
+/* HEADER */
+
+.journal-header {
+  text-align: center;
+  padding: 10px;
+}
+
+.journal-header h1 {
+  font-family: "Love", cursive;
+  font-size: 45px;
+  color: #800020;
+  text-shadow:
+    1px 1px white,
+    -1px -1px white;
+}
+
+/* NAVIGATION */
+
+.journal-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+}
+
+/* #d99ae8; #9146a5;  */
+
+.journal-nav a {
+  background: #d99ae8;
+  color: white;
+  border: 1px solid #cc9a81;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.journal-nav a:hover {
+  transform: translateY(-4px);
+}
+
+/* MAIN JOURNAL */
+
+.journal {
+  max-width: 1800px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* NOTEBOOK PAGES */
+
+.page {
+  height: 880px;
+  padding: 80px;
+  background: url("burgundLeopard.png");
+  background-size: cover;
+  border-radius: 30px;
+  box-shadow: 2px 3px 5px #9146a5;
+}
+
+/* INNER PAPER */
+
+.paper {
+  position: relative;
+  height: 100%;
+  padding: 15px;
+  background: white;
+  outline: 4px solid white;
+  border: 2px dashed #d99ae8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* TITLES */
+
+.entry-title {
+  font-family: "Love", cursive;
+  font-size: 25px;
+  color: #9146a5;
+  padding: 10px;
+  border-bottom: 2px dashed #d99ae8;
+  text-shadow: 1px 1px white;
+}
+
+/* LEFT PAGE */
+
+.welcome-content {
+  padding: 15px;
+  line-height: 1.8;
+}
+
+.welcome-content h2 {
+  color: #c49ae9;
+  font-family: "Love", cursive;
+  font-size: 27px;
+}
+
+.sticker {
+  position: absolute;
+  width: 75px;
+  right: -5px;
+  bottom: 5px;
+}
+
+/* RIGHT PAGE */
+
+.entries-paper {
+  overflow-y: auto;
+  scrollbar-color: #d99ae8 #fff0f5;
+}
+
+/* FORM */
+
+#guestbookForm {
+  margin-top: 15px;
+}
+
+#guestbookForm label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #b56e89;
+}
+
+#guestbookForm input,
+#guestbookForm textarea {
+  width: 100%;
+  padding: 9px;
+  background: #fffaff;
+  border: 1px solid #d8b8d8e8;
+  font-family: inherit;
+  color: #7e4b38;
+}
+
+#guestbookForm textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+#guestbookForm button {
+  margin-top: 10px;
+  padding: 9px 15px;
+  background: #d99ae8;
+  border: 2px outset #9146a5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#guestbookForm button:hover {
+  background: #800020;
+}
+
+/* STATUS */
+
+#status {
+  color: #b56e89;
+  font-size: 12px;
+}
+
+/* MESSAGES */
+
+.entry {
+  padding: 12px;
+  margin: 12px 0;
+  background: #f5dae1;
+  border: 2px ridge white;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.entry strong {
+  color: #c47a99;
+}
+
+.entry small {
+  display: block;
+  color: #a98291;
+  margin-top: 4px;
+}
+
+.entry p {
+  line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: white;
+  text-shadow: 1px 1px #c980a0;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .journal {
+    grid-template-columns: 1fr;
+    margin: 15px;
+    gap: 20px;
+  }
+
+  .page {
+    height: 550px;
+    padding: 20px;
+  }
+
+  .journal-header h1 {
+    font-size: 32px;
+  }
+
+  .journal-nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* BOOKMARK CONTAINER */
+
+.bookmarks {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 20px;
+}
+
+.journal-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+}
+
+/* #d99ae8; #9146a5;  */
+
+.journal-nav a {
+  background: #d99ae8;
+  color: white;
+  border: 1px solid #cc9a81;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* INDIVIDUAL BOOKMARK */
+
+.bkmrk {
+  position: absolute;
+  top: 5px;
+
+  width: 90px;
+  height: 35px;
+
+  padding: 3px;
+  background-color: #d99ae8;
+
+  border: 1.25px solid #800020;
+  border-bottom: none;
+
+  border-radius: 10px 10px 0 0;
+
+  text-align: center;
+
+  transition: transform 0.2s ease;
+}
+
+/* TAB POSITIONS */
+
+.bkmrk:nth-child(1) {
+  left: 20px;
+}
+
+.bkmrk:nth-child(2) {
+  left: 120px;
+}
+
+.bkmrk:nth-child(3) {
+  left: 220px;
+}
+
+/* INNER BOOKMARK */
+
+.bkmrkin {
+  height: 100%;
+  padding: 5px;
+
+  border: 1px dashed #532508;
+  border-bottom: none;
+
+  border-radius: 8px 8px 0 0;
+
+  box-sizing: border-box;
+}
+
+/* LINKS */
+
+.bkmrkin a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2em;
+
+  text-shadow:
+    0 1px #977357,
+    1px 0 #977357,
+    0 -1px #977357,
+    -1px 0 #977357;
+}
+
+/* HOVER */
+
+.bkmrk:hover {
+  transform: translateY(-12px);
+}
+
+.bkmrkin a:hover {
+  font-style: italic;
+}
+
+.bkmrk.active {
+  background-color: #800020;
+  height: 40px;
+  top: 0;
+}
+
+.bkmrk.active .bkmrkin {
+  border-color: #cc9a81;
+}
+
+.bkmrk:nth-child(1) {
+  left: 20px;
+}
+.bkmrk:nth-child(2) {
+  left: 120px;
+}
+.bkmrk:nth-child(3) {
+  left: 220px;
+}
+.bkmrk:nth-child(4) {
+  left: 320px;
+}

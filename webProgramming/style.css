@@ -1,8 +1,7 @@
-
 :root {
   --bluev: blueviolet;
   --lime: lime;
-  --background: #D7D2E2;
+  --background: #d7d2e2;
   --white: #ffffff;
   --text: #000000;
   --muted: rgb(148, 148, 148);
@@ -15,12 +14,13 @@
 }
 
 #topborder {
-    background-image: url(/patternLace.png);
-    background-repeat: repeat-x;
-    height: 57px;
-    top: -11px;
-    position: relative;
-    filter: drop-shadow(0px 1px 1px pink) drop-shadow(0px 0px 1px rgba(211, 211, 211, 0.644));
+  background-image: url(/patternLace.png);
+  background-repeat: repeat-x;
+  height: 57px;
+  top: -11px;
+  position: relative;
+  filter: drop-shadow(0px 1px 1px rgb(230, 192, 255))
+    drop-shadow(0px 0px 1px rgba(211, 211, 211, 0.644));
 }
 
 /* body {
@@ -42,73 +42,89 @@
     background-size: 78px 75px;
     background-repeat: repeat;
 } */
+ 
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 12px;
+  background: #fce5ff;
+  border: 2px ridge #d99ae8;
+}
+
+.main-nav a {
+  color: #9146a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.main-nav a:hover {
+  color: blueviolet;
+  text-decoration: underline;
+}
 
 body {
-    /* Burbery Bg */
-      min-height: 100vh;
-      background-color: #fff9e8;
+  /* Burbery Bg */
+  min-height: 100vh;
+  background-color: #fff9e8;
 
-      background-image:
+  background-image:
         /* 1. Fine diagonal woven texture */
-        repeating-linear-gradient(
-          45deg,
-          transparent 0 2px,
-          rgba(133, 91, 63, 0.28) 2px 3px,
-          transparent 3px 5px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          transparent 0 2px,
-          rgba(190, 112, 140, 0.24) 2px 3px,
-          transparent 3px 5px
-        ),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 2px,
+      rgba(133, 91, 63, 0.28) 2px 3px,
+      transparent 3px 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 2px,
+      rgba(190, 112, 140, 0.24) 2px 3px,
+      transparent 3px 5px
+    ),
+    /* 2. Thin red grid lines */
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 49px,
+        #800020bb 49px 53px,
+        transparent 53px 80px
+      ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 49px,
+      #800020bb 49px 53px,
+      transparent 53px 80px
+    ),
+    /* 3. Broad vertical brown bands */
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 100px,
+        rgba(119, 83, 54, 0.58) 100px 140px,
+        transparent 140px 160px
+      ),
+    /* 4. Broad horizontal brown bands */
+    repeating-linear-gradient(
+        0deg,
+        transparent 0 100px,
+        rgba(119, 83, 54, 0.58) 100px 140px,
+        transparent 140px 160px
+      ),
+    /* 5. Large pink squares */
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 20px,
+        #c6a78482 20px 80px,
+        transparent 80px 160px
+      ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 20px,
+      #c6a78482 20px 80px,
+      transparent 80px 160px
+    );
 
-        /* 2. Thin red grid lines */
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 49px,
-          #800020bb 49px 53px,
-          transparent 53px 80px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          transparent 0 49px,
-          #800020bb 49px 53px,
-          transparent 53px 80px
-        ),
-
-        /* 3. Broad vertical brown bands */
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 100px,
-          rgba(119, 83, 54, 0.58) 100px 140px,
-          transparent 140px 160px
-        ),
-
-        /* 4. Broad horizontal brown bands */
-        repeating-linear-gradient(
-          0deg,
-          transparent 0 100px,
-          rgba(119, 83, 54, 0.58) 100px 140px,
-          transparent 140px 160px
-        ),
-
-        /* 5. Large pink squares */
-        repeating-linear-gradient(
-          90deg,
-          transparent 0 20px, 
-          #c6a78482 20px 80px,
-          transparent 80px 160px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          transparent 0 20px,
-          #c6a78482 20px 80px,
-          transparent 80px 160px
-        );
-
-      background-size: 160px 160px;
-      background-repeat: repeat;
+  background-size: 160px 160px;
+  background-repeat: repeat;
 }
 
 /* NAVBAR */
@@ -154,21 +170,21 @@ body {
   color: var(--muted);
 }
 
-.realistic-marker-highlight{
-  position:relative;
+.realistic-marker-highlight {
+  position: relative;
 }
 
-.realistic-marker-highlight:before{
-  content:"";
-  background-color:lime;
-  width:100%;
-  height:1em;
-  position:absolute;
-  z-index:-1;
-  filter:url(#marker-shape);
-  left:-0.25em;
-  top:0.1em;
-  padding:0 0.25em;
+.realistic-marker-highlight:before {
+  content: "";
+  background-color: lime;
+  width: 100%;
+  height: 1em;
+  position: absolute;
+  z-index: -1;
+  filter: url(#marker-shape);
+  left: -0.25em;
+  top: 0.1em;
+  padding: 0 0.25em;
 }
 
 /* MAIN LAYOUT */
@@ -228,66 +244,65 @@ button {
   color: var(--bluev);
   font-weight: 600;
   position: relative;
-    overflow: hidden;
-    background: conic-gradient(
-        from 0deg at 50% 50%,
-       #d3e9d7 0%,
-       #c5b3e3 5%,
-       #ceb8ec 10%,
-       #b0dac0 15%,
-       #d5ecdc 20%,
-       #c5b3e3 25%,
-       #aed8d5 30%,
-       #c8e1d1 35%,
-       #aed8d5 40%,
-       #a3dbb0 45%,
-       #d3e9d7 50%,
-       #c8e1d1 55%,
-       #a2d8b0 60%,
-       #c1e2c9 70%,
-       #a3dbb0 75%,
-       #e5fae9 80%,
-       #d5ecdc 85%,
-       #d1e4d3 90%,
-       #d3e9d7 95%,
-       #d3e9d7 100%
-    );
+  overflow: hidden;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #d3e9d7 0%,
+    #c5b3e3 5%,
+    #ceb8ec 10%,
+    #b0dac0 15%,
+    #d5ecdc 20%,
+    #c5b3e3 25%,
+    #aed8d5 30%,
+    #c8e1d1 35%,
+    #aed8d5 40%,
+    #a3dbb0 45%,
+    #d3e9d7 50%,
+    #c8e1d1 55%,
+    #a2d8b0 60%,
+    #c1e2c9 70%,
+    #a3dbb0 75%,
+    #e5fae9 80%,
+    #d5ecdc 85%,
+    #d1e4d3 90%,
+    #d3e9d7 95%,
+    #d3e9d7 100%
+  );
 }
 button::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: conic-gradient(
-        from var(--start-angle) at 50% 50%,
-        #e4e7f7 0%,
-        #ffffff00 5%,
-        #ffffff00 20%,
-        white 25%,
-        #ffffff00 30%,
-        #ffffff00 40%,
-        #e4e7f7 45%,
-        #ffffff00 50%,
-        #ffffff00 70%,
-        white 75%,
-        #ffffff00 80%,
-        #ffffff00 95%,
-        #e4e7f7 100%
-    );
-    animation: rotateBack 0.33s ease-in-out forwards;
-    transition: opacity 0.18s ease-in-out;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from var(--start-angle) at 50% 50%,
+    #e4e7f7 0%,
+    #ffffff00 5%,
+    #ffffff00 20%,
+    white 25%,
+    #ffffff00 30%,
+    #ffffff00 40%,
+    #e4e7f7 45%,
+    #ffffff00 50%,
+    #ffffff00 70%,
+    white 75%,
+    #ffffff00 80%,
+    #ffffff00 95%,
+    #e4e7f7 100%
+  );
+  animation: rotateBack 0.33s ease-in-out forwards;
+  transition: opacity 0.18s ease-in-out;
 }
 
 button:hover:before {
-    opacity: 0.66;
-    animation: rotateTo 0.33s ease-in-out forwards;
+  opacity: 0.66;
+  animation: rotateTo 0.33s ease-in-out forwards;
 }
 
 button:hover {
   background: rgba(0, 255, 0, 0.82);
-
 }
 
 button:disabled {
@@ -301,9 +316,30 @@ button.primary {
 }
 
 button.primary:hover {
-  background-color: rgb(128, 128, 128); 
+  background-color: rgb(128, 128, 128);
   --metal: normal;
-  
+}
+
+/* =================================
+   SEASONAL WIDGET BUTTONS
+================================= */
+
+#weather-widget button {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    position: static;
+    overflow: visible;
+}
+
+#weather-widget button::before {
+    display: none;
+}
+
+#weather-widget button:hover {
+    filter: brightness(0.95);
 }
 
 /* CALENDAR */
@@ -357,7 +393,6 @@ button.primary:hover {
   font-weight: bold;
 }
 
-
 /* Calendar day number */
 .day-number {
   display: block;
@@ -389,7 +424,6 @@ button.primary:hover {
   min-height: auto;
   padding: 2px 2px;
 }
-
 
 /* NAVIGATION */
 

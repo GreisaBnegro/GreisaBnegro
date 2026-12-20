@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scooby Places</title>
+  <link rel="stylesheet" href="css/places.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" > 
+</head>
+
+
+    <!--
+  <h2>Looking for something to do? </h2>
+    Tell us your budget and free time.
+    We'll find something interesting!
+    Your planning spending budget (€)
+    Time You want to (hours)
+  <button id="recommendButton" class="recommend-button">
+    ✨ Find something to do!
+  </button>
+  <div id="recommendations" class="recommendations">
+    <p>
+     Your adventure is waiting. -->
+      <!-- Click the button to get recommendations! -->
+
+<body>
+
+  <header>
+
+    <nav>
+        
+      <h2>Looking for something to do<span>?</span></h2>
+      <p id="city-name">📍 Loading city...</p>
+    </nav>
+
+    <section class="hero">
+
+      <h1>Bored? Let's change that.</h1>
+
+      <p>
+        Find something fun to do around your city.
+      </p>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search places, cafes, museums..."
+      >
+
+    </section>
+
+  </header>
+
+  <main>
+
+    <!-- CATEGORY FILTERS -->
+
+    <section class="filters">
+
+      <button class="active" data-category="All">
+        All
+      </button>
+
+      <button data-category="Museum">
+        Museums
+      </button>
+
+      <button data-category="Cafe">
+        Cafes
+      </button>
+
+      <button data-category="Activity">
+        Activities
+      </button>
+
+    </section>
+
+
+    <!-- ADVENTURE PLANNER -->
+
+    <section class="planner">
+
+      <h2>Looking for something to do?</h2>
+
+      <p>
+        Tell us your budget and free time.
+        We'll find something interesting!
+      </p>
+
+      <div class="planner-controls">
+
+        <div class="control">
+
+          <label for="budget">
+            Your planning spending budget (€)
+          </label>
+
+          <input
+            type="number"
+            id="budget"
+            value="15"
+            min="0"
+            max="1000"
+          >
+
+        </div>
+
+        <div class="control">
+
+          <label for="time">
+  Time you want to spend (minutes)
+</label>
+
+<input
+  type="number"
+  id="time"
+  value="180"
+  min="1"
+  max="720"
+  placeholder="Enter minutes" >
+
+        </div>
+
+      </div>
+
+      <button
+        id="recommendButton"
+        class="recommend-button"
+      >
+        ✨ Find something to do!
+      </button>
+
+      <div
+        id="recommendations"
+        class="recommendations"
+        aria-live="polite"
+      >
+
+        <p>
+          Your adventure is waiting.
+          Click the button to get recommendations!
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- PLACES -->
+
+    <section class="explore">
+
+      <h2>Explore Your City</h2>
+
+      <p class="subtitle">
+        Find your next adventure.
+      </p>
+
+      <div id="places" class="places-grid"></div>
+
+    </section>
+
+
+    <!-- OPENSTREETMAP -->
+
+    <section class="map-section">
+
+      <h2>Find your way</h2>
+
+      <p class="subtitle" id="map-subtitle">
+        Explore places around your city.
+      </p>
+
+      <div id="map"></div>
+
+      <p class="map-credit">
+
+        Map data ©
+
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenStreetMap contributors
+        </a>
+
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>I'm Bored.</h3>
+
+    <p>
+      Discover more. Stay curious. Explore your city.
+    </p>
+
+    <p>© 2026 I'm Bored</p>
+
+  </footer>
+
+
+  <!-- LEAFLET JAVASCRIPT -->
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- YOUR JAVASCRIPT -->
+
+  <script src="js/places.js"></script>
+
+</body>
+</html>

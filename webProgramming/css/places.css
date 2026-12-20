@@ -1,0 +1,582 @@
+
+/* =====================================
+   COLOUR VARIABLES
+===================================== */
+
+:root {
+  --bluev: blueviolet;
+  --lime: lime;
+  --background: #d7d2e2;
+  --white: #ffffff;
+  --text: #000000;
+  --muted: rgb(110, 110, 120);
+  --border: rgba(111, 255, 111, 0.65);
+  --danger: #800020;
+}
+
+
+/* =====================================
+   GENERAL SETTINGS
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Times New Roman', Times, serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 25% 15%,
+      white 0%, transparent 25%
+    ),
+
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(200,162,232,.55) 0%,
+      transparent 30%
+    ),
+
+    radial-gradient(
+      ellipse at 20% 85%,
+      rgba(57,255,20,.45) 0%,
+      transparent 35%
+    ),
+
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #9da9b9 18%,
+      #f9faff 30%,
+      rgba(200,162,232,.55) 42%,
+      #a9b6c8 50%,
+      rgba(57,255,20,.45) 60%,
+      #dce4ef 70%,
+      rgba(138,43,226,.45) 80%,
+      #8794a9 90%,
+      #ffffff 100%
+    );
+
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+  background: rgba(255,255,255,0.65);
+  color: var(--text);
+
+  border-bottom: 2px solid var(--border);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  padding: 25px 8%;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h2 {
+  color: var(--bluev);
+}
+
+nav h2 span {
+  color: var(--lime);
+}
+
+nav p {
+  color: var(--muted);
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 10px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: var(--bluev);
+}
+
+.hero p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 90%;
+  max-width: 500px;
+  padding: 15px;
+
+  border-radius: 10px;
+  border: 1px solid var(--border);
+
+  background: rgba(255,255,255,0.9);
+  color: var(--text);
+
+  font-size: 15px;
+}
+
+input:focus {
+  outline: 2px solid var(--bluev);
+  border-color: var(--bluev);
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+  padding: 40px 8%;
+  color: var(--text);
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: var(--bluev);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+
+/* =====================================
+   FILTER BUTTONS
+===================================== */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+button {
+  padding: 11px 20px;
+
+  border: 1px solid rgba(138,43,226,0.25);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #d3e9d7,
+    #c5b3e3,
+    #aed8d5,
+    #e5fae9
+  );
+
+  color: var(--bluev);
+
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+button::before {
+  display: none;
+}
+
+button:hover {
+  background: var(--lime);
+  color: var(--bluev);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 12px rgba(138,43,226,0.2);
+}
+
+button:hover,
+button.active {
+  color: white;
+  background: var(--bluev);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   PLACES GRID
+===================================== */
+
+.places-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+
+  gap: 22px;
+}
+
+.place-card {
+  background: rgba(255,255,255,0.85);
+
+  border: 1px solid var(--border);
+  border-radius: 17px;
+
+  padding: 22px;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.place-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--bluev);
+
+  box-shadow: 0 9px 24px rgba(138,43,226,0.16);
+}
+
+.place-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+  color: var(--bluev);
+}
+
+.place-card h3 {
+  margin-bottom: 10px;
+  color: var(--bluev);
+}
+
+.place-card p {
+  font-size: 14px;
+  color: #555;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.category {
+  display: inline-block;
+
+  background: rgba(57,255,20,0.18);
+  color: #6633aa;
+
+  border: 1px solid rgba(111,255,111,0.5);
+
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+
+/* =====================================
+   PLACE LINKS
+===================================== */
+
+.card-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.card-links a {
+  text-decoration: none;
+
+  background: var(--bluev);
+  color: white;
+
+  padding: 10px 13px;
+  border-radius: 10px;
+
+  font-size: 13px;
+
+  transition: all 0.2s ease;
+}
+
+.card-links a:hover {
+  background: var(--lime);
+  color: var(--bluev);
+}
+
+
+/* =====================================
+   ADVENTURE PLANNER
+===================================== */
+
+.planner {
+  background: rgba(255,255,255,0.82);
+
+  border: 1px solid var(--border);
+  padding: 30px;
+
+  border-radius: 20px;
+
+  margin: 35px 0 50px;
+
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.planner h2 {
+  color: var(--bluev);
+}
+
+.planner > p {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+.planner-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control label {
+  font-weight: bold;
+  color: var(--bluev);
+}
+
+.control input {
+  width: 100%;
+
+  background: white;
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 13px;
+  font-size: 17px;
+}
+
+.control input:focus {
+  outline: 2px solid var(--bluev);
+  border-color: var(--bluev);
+}
+
+
+/* =====================================
+   RECOMMEND BUTTON
+===================================== */
+
+.recommend-button {
+  background: linear-gradient(
+    120deg,
+    blueviolet,
+    #9b65d6,
+    #c5b3e3
+  );
+
+  color: white;
+
+  padding: 15px 25px;
+  margin-top: 25px;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  width: 100%;
+
+  box-shadow: 0 5px 15px rgba(138,43,226,0.25);
+}
+
+.recommend-button:hover {
+  background: var(--lime);
+  color: var(--bluev);
+}
+
+
+/* =====================================
+   RECOMMENDATIONS
+===================================== */
+
+.recommendations {
+  margin-top: 25px;
+}
+
+.recommendation-card {
+  background: rgba(255,255,255,0.85);
+
+  border: 1px solid var(--border);
+
+  padding: 20px;
+  margin-top: 15px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.recommendation-card h3 {
+  margin-bottom: 10px;
+  color: var(--bluev);
+}
+
+.recommendation-card p {
+  margin: 8px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.recommendation-card a {
+  display: inline-block;
+
+  background: var(--bluev);
+  color: white;
+
+  padding: 10px 15px;
+  border-radius: 10px;
+
+  text-decoration: none;
+  margin: 12px 8px 0 0;
+}
+
+.recommendation-card a:hover {
+  background: var(--lime);
+  color: var(--bluev);
+}
+
+.adventure-total {
+  background: rgba(200,162,232,0.2);
+
+  border: 1px solid var(--bluev);
+
+  padding: 18px;
+  border-radius: 14px;
+
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.adventure-total h3 {
+  color: var(--bluev);
+}
+
+
+/* =====================================
+   OPENSTREETMAP
+===================================== */
+
+.map-section {
+  margin-top: 65px;
+}
+
+#map {
+  width: 100%;
+  height: 450px;
+
+  border-radius: 16px;
+  border: 2px solid var(--border);
+
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+
+  z-index: 1;
+}
+
+.map-credit {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.map-credit a {
+  color: var(--bluev);
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+  text-align: center;
+
+  background: rgba(255,255,255,0.75);
+
+  color: var(--bluev);
+
+  border-top: 2px solid var(--border);
+
+  padding: 35px;
+  margin-top: 60px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+footer p {
+  color: #666;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  header {
+    padding: 20px;
+  }
+
+  main {
+    padding: 30px 18px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  .planner {
+    padding: 20px;
+  }
+
+  .planner-controls {
+    grid-template-columns: 1fr;
+  }
+
+  #map {
+    height: 320px;
+  }
+
+}
